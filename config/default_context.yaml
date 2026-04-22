@@ -3,8 +3,16 @@
 capabilities_path: ""
 mission_snapshot_path: ""
 failure_history_path: ""
+plan_failure_episodic_memory_path: ""
+bt_failure_episodic_memory_path: ""
+plan_success_episodic_memory_path: ""
+bt_success_episodic_memory_path: ""
 
 # Optional static defaults when files are missing.
 default_skills: []
 default_mission_snapshot: {}
 default_failure_history: []
+default_plan_failure_episodic_memory: []
+default_bt_failure_episodic_memory: []
+default_plan_success_episodic_memory: []
+default_bt_success_episodic_memory: []

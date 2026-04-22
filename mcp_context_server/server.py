@@ -122,6 +122,144 @@ class ContextStore:
             "items": history[-limit:],
         }
 
+    def get_plan_failure_episodic_memory(self, args: Dict[str, Any]) -> Dict[str, Any]:
+        failure_path_cfg = (
+            self.config.get("plan_failure_episodic_memory_path")
+            or self.config.get("failure_episodic_memory_path")
+            or self.config.get("failure_case_base_path")
+            or self.config.get("failure_history_path")
+        )
+        failure_memory_path = self._resolve_path(failure_path_cfg)
+        failure_memory = self._load_json_file(failure_memory_path, default=[])
+        if not isinstance(failure_memory, list):
+            failure_memory = []
+
+        if not failure_memory:
+            cfg_cases = (
+                self.config.get("default_plan_failure_episodic_memory", [])
+                or self.config.get("default_failure_episodic_memory", [])
+                or self.config.get("default_failure_history", [])
+            )
+            if isinstance(cfg_cases, list):
+                failure_memory = cfg_cases
+
+        limit = args.get("limit", 20)
+        try:
+            limit = int(limit)
+        except Exception:
+            limit = 20
+        limit = max(1, min(limit, 300))
+
+        return {
+            "generated_at": _utc_now_iso(),
+            "source": str(failure_memory_path) if failure_memory_path else "inline-default",
+            "type": "plan_failure_episodic_memory",
+            "total": len(failure_memory),
+            "items": failure_memory[-limit:],
+        }
+
+    def get_bt_failure_episodic_memory(self, args: Dict[str, Any]) -> Dict[str, Any]:
+        failure_path_cfg = (
+            self.config.get("bt_failure_episodic_memory_path")
+            or self.config.get("failure_episodic_memory_path")
+            or self.config.get("failure_case_base_path")
+            or self.config.get("failure_history_path")
+        )
+        failure_memory_path = self._resolve_path(failure_path_cfg)
+        failure_memory = self._load_json_file(failure_memory_path, default=[])
+        if not isinstance(failure_memory, list):
+            failure_memory = []
+
+        if not failure_memory:
+            cfg_cases = (
+                self.config.get("default_bt_failure_episodic_memory", [])
+                or self.config.get("default_failure_episodic_memory", [])
+                or self.config.get("default_failure_history", [])
+            )
+            if isinstance(cfg_cases, list):
+                failure_memory = cfg_cases
+
+        limit = args.get("limit", 20)
+        try:
+            limit = int(limit)
+        except Exception:
+            limit = 20
+        limit = max(1, min(limit, 300))
+
+        return {
+            "generated_at": _utc_now_iso(),
+            "source": str(failure_memory_path) if failure_memory_path else "inline-default",
+            "type": "bt_failure_episodic_memory",
+            "total": len(failure_memory),
+            "items": failure_memory[-limit:],
+        }
+
+    def get_plan_success_episodic_memory(self, args: Dict[str, Any]) -> Dict[str, Any]:
+        plan_path_cfg = (
+            self.config.get("plan_success_episodic_memory_path")
+            or self.config.get("plan_case_base_path")
+        )
+        plan_case_base_path = self._resolve_path(plan_path_cfg)
+        plan_case_base = self._load_json_file(plan_case_base_path, default=[])
+        if not isinstance(plan_case_base, list):
+            plan_case_base = []
+
+        if not plan_case_base:
+            cfg_cases = (
+                self.config.get("default_plan_success_episodic_memory", [])
+                or self.config.get("default_plan_execution_cases", [])
+            )
+            if isinstance(cfg_cases, list):
+                plan_case_base = cfg_cases
+
+        limit = args.get("limit", 10)
+        try:
+            limit = int(limit)
+        except Exception:
+            limit = 10
+        limit = max(1, min(limit, 100))
+
+        return {
+            "generated_at": _utc_now_iso(),
+            "source": str(plan_case_base_path) if plan_case_base_path else "inline-default",
+            "type": "plan_success_episodic_memory",
+            "total": len(plan_case_base),
+            "items": plan_case_base[-limit:],
+        }
+
+    def get_bt_success_episodic_memory(self, args: Dict[str, Any]) -> Dict[str, Any]:
+        bt_path_cfg = (
+            self.config.get("bt_success_episodic_memory_path")
+            or self.config.get("bt_case_base_path")
+        )
+        bt_case_base_path = self._resolve_path(bt_path_cfg)
+        bt_case_base = self._load_json_file(bt_case_base_path, default=[])
+        if not isinstance(bt_case_base, list):
+            bt_case_base = []
+
+        if not bt_case_base:
+            cfg_cases = (
+                self.config.get("default_bt_success_episodic_memory", [])
+                or self.config.get("default_bt_execution_cases", [])
+            )
+            if isinstance(cfg_cases, list):
+                bt_case_base = cfg_cases
+
+        limit = args.get("limit", 10)
+        try:
+            limit = int(limit)
+        except Exception:
+            limit = 10
+        limit = max(1, min(limit, 100))
+
+        return {
+            "generated_at": _utc_now_iso(),
+            "source": str(bt_case_base_path) if bt_case_base_path else "inline-default",
+            "type": "bt_success_episodic_memory",
+            "total": len(bt_case_base),
+            "items": bt_case_base[-limit:],
+        }
+
 
 class MCPServer:
     def __init__(self, store: ContextStore) -> None:
@@ -157,6 +295,50 @@ class MCPServer:
                     "additionalProperties": False,
                 },
                 "handler": self.store.get_failure_history,
+            },
+            "get_plan_failure_episodic_memory": {
+                "description": "Returns plan failure episodic memory entries.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "limit": {"type": "integer", "minimum": 1, "maximum": 300}
+                    },
+                    "additionalProperties": False,
+                },
+                "handler": self.store.get_plan_failure_episodic_memory,
+            },
+            "get_bt_failure_episodic_memory": {
+                "description": "Returns BT failure episodic memory entries.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "limit": {"type": "integer", "minimum": 1, "maximum": 300}
+                    },
+                    "additionalProperties": False,
+                },
+                "handler": self.store.get_bt_failure_episodic_memory,
+            },
+            "get_plan_success_episodic_memory": {
+                "description": "Returns successful plan episodic memory entries.",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "limit": {"type": "integer", "minimum": 1, "maximum": 100}
+                    },
+                    "additionalProperties": False,
+                },
+                "handler": self.store.get_plan_success_episodic_memory,
+            },
+            "get_bt_success_episodic_memory": {
+                "description": "Returns successful BT episodic memory entries (per step).",
+                "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                        "limit": {"type": "integer", "minimum": 1, "maximum": 100}
+                    },
+                    "additionalProperties": False,
+                },
+                "handler": self.store.get_bt_success_episodic_memory,
             },
         }
 
