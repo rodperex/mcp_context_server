@@ -1,0 +1,14 @@
+[
+  {
+    "step_id": 2,
+    "reason": "Navigation to crowded table failed",
+    "code": "nav_failed",
+    "timestamp": "2026-04-22T11:58:20Z"
+  },
+  {
+    "step_id": 3,
+    "reason": "Order extraction ambiguous",
+    "code": "parse_ambiguous",
+    "timestamp": "2026-04-22T11:59:02Z"
+  }
+]

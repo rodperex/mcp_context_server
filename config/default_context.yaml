@@ -1,0 +1,10 @@
+# Paths consumed by mcp_context_server. Leave empty or null to return defaults.
+# Copy this file to runtime_context.yaml and fill in paths for your environment.
+capabilities_path: ""
+mission_snapshot_path: ""
+failure_history_path: ""
+
+# Optional static defaults when files are missing.
+default_skills: []
+default_mission_snapshot: {}
+default_failure_history: []

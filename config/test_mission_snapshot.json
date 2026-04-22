@@ -1,0 +1,8 @@
+{
+  "mission_name": "mcp_ab_test",
+  "state": "WAITING_PLAN",
+  "current_step": 0,
+  "total_steps": 0,
+  "goal": "Take a restaurant order and deliver it",
+  "timestamp": "2026-04-22T12:00:00Z"
+}

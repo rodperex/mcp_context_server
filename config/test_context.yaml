@@ -1,0 +1,7 @@
+capabilities_path: "../../dummy_robot/config/dummy_robot_skills.yaml"
+mission_snapshot_path: "test_mission_snapshot.json"
+failure_history_path: "test_failure_history.json"
+
+default_skills: []
+default_mission_snapshot: {}
+default_failure_history: []
